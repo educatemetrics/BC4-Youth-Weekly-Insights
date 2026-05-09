@@ -225,11 +225,77 @@ select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,
 
 footer{text-align:right;font-size:10px;color:#BCC8D0;padding:14px 28px 18px;border-top:1px solid var(--border-lt);max-width:1300px;margin:0 auto}
 
+/* ── Tablet (≤900px) ─────────────────────────────────── */
 @media(max-width:900px){
   .kpi-inner{grid-template-columns:repeat(3,1fr)}
-  .g2,.g3,.g4,.g5,.ga{grid-template-columns:1fr}
-  .hdr-inner,.fbar{flex-direction:column;align-items:flex-start}
+  .g2,.g3,.g4,.g5{grid-template-columns:1fr}
+  .ga{grid-template-columns:repeat(2,1fr)}
+  .hdr-inner{flex-wrap:wrap;gap:8px}
+  .kpi-inline{flex-wrap:wrap;justify-content:flex-start}
+  .fbar{flex-wrap:wrap;gap:7px;padding:8px 16px}
   .body{padding:14px 16px}
+  .tabs{padding:0 16px}
+  .cw-xl{height:220px}
+  .cw-lg{height:180px}
+}
+/* ── Mobile (≤640px) ─────────────────────────────────── */
+@media(max-width:640px){
+  .hdr-inner{padding:8px 14px;gap:6px}
+  .hdr-title{font-size:13px}
+  .kpi-inline{gap:3px}
+  .kpi-chip{padding:4px 8px;gap:4px}
+  .kci-val{font-size:13px}
+  .kci-label{font-size:8px}
+  .ebadge{font-size:10px;padding:3px 7px}
+  .live .ltxt{display:none}
+  .fbar{padding:7px 12px;gap:6px}
+  .fg{flex:1 1 calc(50% - 6px);min-width:0}
+  select{font-size:11px;padding:4px 8px;min-width:0;width:100%}
+  .fcnt{font-size:9px;padding:2px 8px}
+  .tabs{padding:0 10px}
+  .tb{padding:8px 10px;font-size:11px}
+  .body{padding:10px 12px;gap:12px}
+  .card{padding:12px 13px}
+  .g2,.g3,.g4,.g5,.ga{grid-template-columns:1fr;gap:10px}
+  .sc{padding:10px 12px}
+  .sv{font-size:18px}
+  .nps-card{padding:12px 14px}
+  .nps-score{font-size:28px}
+  .rank-table thead th,.rank-table tbody td{padding:7px 8px;font-size:11px}
+  .wt thead th,.wt tbody td{padding:6px 7px;font-size:11px}
+  .sbt thead th,.sbt tbody td{padding:6px 7px;font-size:11px}
+  .hm th,.hm td{padding:5px 6px;font-size:10px}
+  .theme-card{padding:12px}
+  .tc-pct{font-size:24px}
+  .tc-icon{font-size:18px}
+  .insight-box{padding:12px 13px}
+  .sdiv{margin:4px 0 1px}
+  .cw{height:160px}
+  .cw-lg{height:160px}
+  .cw-xl{height:180px}
+  .nav-btn{padding:7px 12px;font-size:12px;min-height:36px}
+  .smb{padding:7px 14px;font-size:11px}
+  .action-row{gap:10px}
+  .anum{width:26px;height:26px;font-size:11px;flex-shrink:0}
+  .at{font-size:12px}
+  .ab{font-size:11px}
+  .g5{grid-template-columns:repeat(2,1fr)}
+  .vtpanel-stats{grid-template-columns:repeat(3,1fr);gap:6px}
+  .vtstat{padding:6px}
+  .vtstat-n{font-size:14px}
+  .bstat{padding:10px}
+  .bnum{font-size:22px}
+  .btc{padding:10px 9px}
+  .btc-num{font-size:18px}
+  footer{padding:10px 14px 14px;font-size:9px}
+  .hm-nav{flex-direction:column;align-items:flex-start;gap:6px}
+}
+/* ── Very small (≤380px) ─────────────────────────────── */
+@media(max-width:380px){
+  .kpi-inline{display:none}
+  .hdr-title{font-size:12px}
+  .fg{flex:1 1 100%}
+  .g5{grid-template-columns:1fr}
 }
 </style></head><body>
 <div class="hdr"><div class="hdr-inner">
@@ -308,21 +374,59 @@ footer{text-align:right;font-size:10px;color:#BCC8D0;padding:14px 28px 18px;bord
 
 <!-- ═══ NPS ═══ -->
 <div id="pane-nps" class="pane">
-<div class="card" style="background:#EBF5FF;border-color:var(--teal)"><div style="font-size:12px;color:var(--ink);line-height:1.8"><strong style="color:var(--teal)">NPS = (Promoters − Detractors) ÷ Total × 100</strong> &nbsp;·&nbsp; Promoters = <strong>9–10</strong> &nbsp;·&nbsp; Passives = <strong>7–8</strong> &nbsp;·&nbsp; Detractors = <strong>0–6</strong></div></div>
+<!-- NPS legend + scale -->
+<div class="card" style="background:#EBF5FF;border-color:var(--teal);padding:14px 18px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:6px">How NPS is calculated</div>
+      <div style="font-size:11px;color:var(--ink);line-height:1.9">
+        <strong>NPS = % Promoters (9–10) − % Detractors (0–6)</strong> · Passives (7–8) count toward total but not score<br>
+        Range: −100 (everyone a detractor) to +100 (everyone a promoter) · Zero means equal promoters and detractors
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+      <span style="padding:4px 11px;border-radius:20px;font-size:10px;font-weight:700;background:#F0F9F4;color:var(--green);border:1px solid rgba(0,129,72,.2)">+50 to +100 = Excellent</span>
+      <span style="padding:4px 11px;border-radius:20px;font-size:10px;font-weight:700;background:#FFF8EC;color:var(--orange);border:1px solid rgba(212,130,10,.2)">+25 to +50 = Good</span>
+      <span style="padding:4px 11px;border-radius:20px;font-size:10px;font-weight:700;background:#FFF3EC;color:#B85C00;border:1px solid rgba(212,130,10,.2)">0 to +25 = Needs Work</span>
+      <span style="padding:4px 11px;border-radius:20px;font-size:10px;font-weight:700;background:var(--red-lt);color:var(--red);border:1px solid rgba(192,57,43,.2)">Below 0 = Critical</span>
+    </div>
+  </div>
+</div>
 <div class="g4" id="nps-4cards"></div>
+
+<!-- NPS Interpretation insight -->
+<div class="insight-box" id="nps-overview-insight" style="display:none">
+  <h3>📊 NPS Overview — What the Scores Tell You</h3>
+  <div id="nps-overview-body"></div>
+</div>
+
 <div class="sdiv"><span class="slbl">NPS by Training Week — All Components</span></div>
 <div class="g2">
 <div class="card"><span class="ct">All 4 NPS components by week</span><div class="cw-lg"><canvas id="c-nps-week"></canvas></div></div>
 <div class="card"><span class="ct">Week-on-week comparison table</span>
-<table class="wt" style="margin-top:8px"><thead><tr><th>Component</th><th>Week 1</th><th>Week 2</th><th>Δ Change</th><th>Trend</th></tr></thead><tbody id="nps-week-tbl"></tbody></table></div>
+<div style="overflow-x:auto"><table class="wt" style="margin-top:8px;min-width:320px"><thead><tr><th>Component</th><th>Week 1</th><th>Week 2</th><th>Δ Change</th><th>Trend</th></tr></thead><tbody id="nps-week-tbl"></tbody></table></div>
 </div>
+</div>
+<!-- Week insight -->
+<div class="insight-box" id="nps-week-insight" style="display:none;margin-top:-2px">
+  <h3>📅 Week-on-Week Interpretation</h3>
+  <div id="nps-week-body"></div>
+</div>
+
 <div class="sdiv"><span class="slbl">NPS by Gender — All Components</span></div>
 <div class="g2">
 <div class="card"><span class="ct">All 4 NPS components — Female vs Male</span><div class="cw-lg"><canvas id="c-nps-gender"></canvas></div></div>
 <div class="card"><span class="ct">Gender comparison table</span>
-<table class="wt" style="margin-top:8px"><thead><tr><th>Component</th><th>Female</th><th>Male</th><th>Gap (F−M)</th><th>Note</th></tr></thead><tbody id="nps-gender-tbl"></tbody></table></div>
+<div style="overflow-x:auto"><table class="wt" style="margin-top:8px;min-width:320px"><thead><tr><th>Component</th><th>Female</th><th>Male</th><th>Gap (F−M)</th><th>Note</th></tr></thead><tbody id="nps-gender-tbl"></tbody></table></div>
 </div>
-<div class="sdiv"><span class="slbl">Site NPS Comparison — Week by Week</span></div>
+</div>
+<!-- Gender insight -->
+<div class="insight-box" id="nps-gender-insight" style="display:none;margin-top:-2px">
+  <h3>👥 Gender NPS — What the Gap Means</h3>
+  <div id="nps-gender-body"></div>
+</div>
+
+<div class="sdiv"><span class="slbl">Site NPS Comparison — All Components</span></div>
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px">
 <div><div style="font-size:13px;font-weight:700">📍 NPS by Site — All Components</div><p style="font-size:11px;color:#666;margin-top:3px">Showing <span id="nps-site-range">1–10</span> of <span id="nps-site-total">—</span> sites · sorted by Programme NPS</p></div>
@@ -331,7 +435,12 @@ footer{text-align:right;font-size:10px;color:#BCC8D0;padding:14px 28px 18px;bord
 <button class="nav-btn" id="btn-nsp-next" onclick="nspP++;renderNPSSitePage()">Next 10 ▶</button>
 </div>
 </div>
-<div id="nps-site-table-wrap" style="overflow-x:auto"></div>
+<div id="nps-site-table-wrap" style="overflow-x:auto;-webkit-overflow-scrolling:touch"></div>
+</div>
+<!-- Site NPS interpretation -->
+<div class="insight-box" id="nps-site-insight" style="display:none;margin-top:-2px">
+  <h3>📍 How to Read the Site NPS Table</h3>
+  <div id="nps-site-body"></div>
 </div>
 <div class="sdiv"><span class="slbl">Programme NPS Trend</span></div>
 <div class="g2">
@@ -366,19 +475,25 @@ footer{text-align:right;font-size:10px;color:#BCC8D0;padding:14px 28px 18px;bord
 <div id="pane-sites" class="pane">
 <div class="g2">
 <div class="card" style="border-top:3px solid var(--green)">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-<div style="width:32px;height:32px;border-radius:50%;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:16px">🏆</div>
-<div><div style="font-size:14px;font-weight:700;color:var(--green)">Top 5 Sites by NPS</div><div style="font-size:10px;color:#AAB8C2;margin-top:1px">Highest performers — programme benchmark</div></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+<div style="width:30px;height:30px;border-radius:50%;background:var(--green-lt);display:flex;align-items:center;justify-content:center;font-size:15px">🏆</div>
+<div><div style="font-size:14px;font-weight:700;color:var(--green)">Top 5 Sites by NPS</div><div style="font-size:10px;color:#AAB8C2;margin-top:1px">Highest performers — replicate their approach next week</div></div>
 </div>
 <div style="overflow-x:auto"><table class="rank-table" id="top5"></table></div>
+<div id="top5-insight" style="margin-top:14px"></div>
 </div>
 <div class="card" style="border-top:3px solid var(--red)">
-<div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-<div style="width:32px;height:32px;border-radius:50%;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:16px">⚠️</div>
-<div><div style="font-size:14px;font-weight:700;color:var(--red)">Bottom 5 — Need Attention</div><div style="font-size:10px;color:#AAB8C2;margin-top:1px">Lowest performers — FOA priority sites</div></div>
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+<div style="width:30px;height:30px;border-radius:50%;background:var(--red-lt);display:flex;align-items:center;justify-content:center;font-size:15px">⚠️</div>
+<div><div style="font-size:14px;font-weight:700;color:var(--red)">Bottom 5 — Need Attention</div><div style="font-size:10px;color:#AAB8C2;margin-top:1px">Priority sites for FOA action before next session</div></div>
 </div>
 <div style="overflow-x:auto"><table class="rank-table" id="bot5"></table></div>
+<div id="bot5-insight" style="margin-top:14px"></div>
 </div>
+</div>
+<div class="insight-box" id="site-week-plan" style="display:none">
+<h3>📅 Next Week Action Plan — Based on This Week's Site Data</h3>
+<div id="site-week-body"></div>
 </div>
 <div class="card">
 <div class="hm-nav">
@@ -778,6 +893,7 @@ function rNPS(sv){
   const wNPS=weeks.map(w=>+(nps(sv.filter(d=>d.week===w),"nps")||0).toFixed(1));
   mk("c-prog-nps",{type:"bar",data:{labels:weeks,datasets:[{label:"NPS",data:wNPS,backgroundColor:wNPS.map(v=>v>=50?"#008148":v>=0?"#D4820A":"#C0392B"),borderRadius:6,maxBarThickness:70}]},options:{...bO("NPS"),plugins:{legend:{display:false}}}});
   mk("c-comp-nps",{type:"bar",data:{labels:comps.map(c=>c.lbl),datasets:[{label:"NPS",data:comps.map(c=>+(nps(sv,c.key)||0).toFixed(1)),backgroundColor:comps.map(c=>c.c),borderRadius:6,maxBarThickness:70}]},options:{...bO("NPS"),plugins:{legend:{display:false}}}});
+  renderNPSInsights(sv);
 }
 function renderNPSSitePage(){
   const total=nspAll.length,start=nspP*10,end=Math.min(start+10,total);
@@ -788,6 +904,116 @@ function renderNPSSitePage(){
   const thead=`<thead><tr><th>#</th><th>Site</th><th>District</th><th>Prog NPS</th><th>Meals</th><th>Venue</th><th>Transport</th><th>Resp.</th></tr></thead><tbody>`;
   function pill(v){const b=band(v);return v===null?`<span style="color:#888">—</span>`:`<span class="nps-pill" style="background:${b.bg};color:${b.c};font-size:11px;padding:2px 8px">${fN(v)}</span>`;}
   document.getElementById("nps-site-table-wrap").innerHTML=`<table class="wt" style="width:100%">${thead}${page.map((s,i)=>`<tr><td style="color:var(--teal);font-weight:700">${start+i+1}</td><td style="font-weight:600">${tn(s.site,24)}</td><td style="font-size:10px;color:#888">${s.dist}</td><td>${pill(s.prog)}</td><td>${pill(s.meals)}</td><td>${pill(s.venue)}</td><td>${pill(s.transport)}</td><td style="font-size:11px;color:#888">${s.n}</td></tr>`).join("")}</tbody></table>`;
+}
+
+// ══ NPS INSIGHTS ══
+function renderNPSInsights(sv){
+  const comps=[
+    {lbl:"Programme",key:"nps",c:"#0F6A8C",desc:"likelihood to recommend the programme to friends"},
+    {lbl:"Meals",key:"meals",c:"#008148",desc:"satisfaction with food quality and variety"},
+    {lbl:"Venue",key:"venue",c:"#7B3FA0",desc:"rating of the physical training environment"},
+    {lbl:"Transport",key:"transport",c:"#C0392B",desc:"timeliness and adequacy of transport support"},
+  ];
+  const weeks=[...new Set(sv.map(d=>d.week))].sort();
+
+  // ── 1. Overview insight (4 scorecards) ──────────────────────────────────
+  const oEl=document.getElementById("nps-overview-insight");
+  const oBody=document.getElementById("nps-overview-body");
+  if(oEl&&oBody){
+    oEl.style.display="";
+    const scores=comps.map(c=>({...c,score:nps(sv,c.key)}));
+    const hasData=scores.some(c=>c.score!==null);
+    if(!hasData){oBody.innerHTML='<div class="insight-item"><div class="insight-dot" style="background:#888"></div><div class="insight-txt">No NPS data in current filter. Try selecting a different week, district or gender.</div></div>';return;}
+    const best=scores.filter(c=>c.score!==null).reduce((a,b)=>b.score>a.score?b:a);
+    const worst=scores.filter(c=>c.score!==null).reduce((a,b)=>b.score<a.score?b:a);
+    const progScore=scores.find(c=>c.key==="nps");
+    const transportScore=scores.find(c=>c.key==="transport");
+    const mealsScore=scores.find(c=>c.key==="meals");
+    oBody.innerHTML=[
+      progScore&&progScore.score!==null?`<div class="insight-item"><div class="insight-dot" style="background:${progScore.c}"></div><div class="insight-txt"><strong>Programme NPS: ${fN(progScore.score)} — ${band(progScore.score).t}.</strong> This is the headline metric: the share of youth who would actively recommend the programme to a friend, minus those who would not. ${progScore.score>=50?"A score above +50 means more than half of all youth are promoters — strong word-of-mouth territory.":progScore.score>=25?"A score between +25 and +50 is solid but there is meaningful room to convert passives into promoters. Focus on the specific pain points below.":progScore.score>=0?"A score between 0 and +25 means promoters just outnumber detractors. Key programme elements are working but operational gaps (transport, meals) are suppressing enthusiasm.":"A negative score means more youth would discourage others from joining than recommend it. This is urgent — identify and fix the top detractor drivers before the next cycle."}</div></div>`:"",
+      `<div class="insight-item"><div class="insight-dot" style="background:${best.c}"></div><div class="insight-txt"><strong>${best.lbl} NPS is the highest-scoring component at ${fN(best.score)}.</strong> Youth are most satisfied with ${best.desc}. ${best.key==="venue"?"A high venue score suggests the physical environment is not a barrier to engagement — trainers can focus purely on delivery quality.":best.key==="meals"?"Strong meal satisfaction reduces a significant distraction from learning. Maintain the catering standard.":best.key==="transport"?"High transport satisfaction removes a major logistical barrier — youth arrive on time and focused.":"The programme content is resonating. Build on this by deepening the themes youth name most often in Q12."}</div></div>`,
+      worst.score!==null&&worst.score<25?`<div class="insight-item"><div class="insight-dot" style="background:${worst.c}"></div><div class="insight-txt"><strong>${worst.lbl} NPS is the weakest component at ${fN(worst.score)}.</strong> ${worst.lbl} satisfaction with ${worst.desc} is dragging overall experience. ${worst.key==="transport"?"Transport dissatisfaction is the #1 operational fix: it affects how youth arrive (late, tired, anxious about cost) and therefore how much they absorb. A per-site fare audit and same-day payment would show results within one session.":worst.key==="meals"?"Menu monotony is the primary complaint. Youth request cassava, fish, and matooke as alternatives to beans and posho. A simple catering rotation brief costs nothing.":worst.key==="venue"?"Physical environment complaints (noise, hygiene, seating) are site-specific. FOA visits can identify quick fixes that site leads can implement before next session.":"Low programme NPS despite reasonable operational scores suggests the content itself or the facilitation style is not landing. Prioritise trainer coaching at low-scoring sites."}</div></div>`:"",
+      transportScore&&mealsScore&&transportScore.score!==null&&mealsScore.score!==null&&transportScore.score<0&&mealsScore.score<0?`<div class="insight-item"><div class="insight-dot" style="background:#888"></div><div class="insight-txt"><strong>Both transport and meals are in negative NPS territory.</strong> When two operational components are simultaneously negative, youth dissatisfaction becomes compounding — a bad journey followed by a poor meal sets a negative tone before training even begins. Address both in the same site visit for maximum impact.</div></div>`:"",
+    ].filter(Boolean).join("");
+  }
+
+  // ── 2. Week-on-week insight ──────────────────────────────────────────────
+  const wEl=document.getElementById("nps-week-insight");
+  const wBody=document.getElementById("nps-week-body");
+  if(wEl&&wBody&&weeks.length>=2){
+    wEl.style.display="";
+    const w1sv=sv.filter(d=>d.week==="WEEK1"),w2sv=sv.filter(d=>d.week==="WEEK2");
+    const changes=comps.map(c=>{
+      const s1=nps(w1sv,c.key),s2=nps(w2sv,c.key);
+      const delta=s1!==null&&s2!==null?+(s2-s1).toFixed(1):null;
+      return{...c,s1,s2,delta};
+    }).filter(c=>c.delta!==null);
+    if(!changes.length){wEl.style.display="none";return;}
+    const improving=changes.filter(c=>c.delta>5);
+    const declining=changes.filter(c=>c.delta<-5);
+    const stable=changes.filter(c=>Math.abs(c.delta)<=5);
+    const biggestGain=changes.length?changes.reduce((a,b)=>b.delta>a.delta?b:a):null;
+    const biggestDrop=changes.length?changes.reduce((a,b)=>b.delta<a.delta?b:a):null;
+    wBody.innerHTML=[
+      `<div class="insight-item"><div class="insight-dot" style="background:#888"></div><div class="insight-txt"><strong>How to read this table:</strong> Each row shows how a component's NPS changed from Week 1 to Week 2. A positive Δ means youth satisfaction <em>improved</em> between sessions. A negative Δ means it declined. Δ above +10 is meaningfully positive; below −10 is a concern.</div></div>`,
+      improving.length?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>${improving.map(c=>c.lbl).join(" and ")} improved week-on-week.</strong> ${biggestGain?`${biggestGain.lbl} saw the largest gain at +${biggestGain.delta} points (${fN(biggestGain.s1)} → ${fN(biggestGain.s2)}). This suggests ${biggestGain.key==="meals"?"caterers responded to Week 1 feedback":biggestGain.key==="transport"?"transport logistics were tightened between sessions":biggestGain.key==="venue"?"site leads made physical environment improvements":"the training team adapted their approach based on early feedback"}. Reinforce what changed.`:""}</div></div>`:"",
+      declining.length?`<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${declining.map(c=>c.lbl).join(" and ")} declined week-on-week.</strong> ${biggestDrop&&biggestDrop.delta<-5?`${biggestDrop.lbl} dropped by ${Math.abs(biggestDrop.delta)} points (${fN(biggestDrop.s1)} → ${fN(biggestDrop.s2)}). ${biggestDrop.key==="transport"?"Week 2 transport issues — late payment or route changes — are likely culprits. Check if any sites changed logistics between sessions.":biggestDrop.key==="meals"?"Week 2 catering may have changed supplier or menu. Cross-reference with qualitative feedback from Q14.":biggestDrop.key==="venue"?"A venue change or increased group sizes in Week 2 could explain this. FOA visit notes from both weeks should clarify the cause.":"Dig into the Week 2 qualitative responses — youth who became detractors often leave explanatory hints in Q12 or Q13."}`:""}</div></div>`:"",
+      stable.length===changes.length?`<div class="insight-item"><div class="insight-dot" style="background:var(--teal)"></div><div class="insight-txt"><strong>All components are stable across weeks.</strong> Consistency across weeks is a positive signal — the programme is delivering a predictable, reliable experience. Focus energy on raising the floor at the lowest-scoring sites rather than week-on-week variation.</div></div>`:"",
+    ].filter(Boolean).join("");
+  }else if(wEl&&weeks.length<2){
+    wEl.style.display="";
+    if(wBody)wBody.innerHTML='<div class="insight-item"><div class="insight-dot" style="background:#AAB8C2"></div><div class="insight-txt">Week-on-week comparison requires data from at least 2 training weeks. Only one week is visible in the current filter — clear the Week filter to see the full trend.</div></div>';
+  }
+
+  // ── 3. Gender NPS insight ────────────────────────────────────────────────
+  const gEl=document.getElementById("nps-gender-insight");
+  const gBody=document.getElementById("nps-gender-body");
+  if(gEl&&gBody){
+    gEl.style.display="";
+    const fSV=sv.filter(d=>d.gender==="Female"),mSV=sv.filter(d=>d.gender==="Male");
+    if(!fSV.length||!mSV.length){
+      gEl.style.display="none";
+    }else{
+      const gData=comps.map(c=>{
+        const f=nps(fSV,c.key),m=nps(mSV,c.key);
+        const gap=f!==null&&m!==null?+(f-m).toFixed(1):null;
+        return{...c,f,m,gap};
+      }).filter(c=>c.gap!==null);
+      const femaleHigher=gData.filter(c=>c.gap>8);
+      const maleHigher=gData.filter(c=>c.gap<-8);
+      const balanced=gData.filter(c=>Math.abs(c.gap||0)<=8);
+      const bigGap=gData.length?gData.reduce((a,b)=>Math.abs(b.gap||0)>Math.abs(a.gap||0)?b:a):null;
+      gBody.innerHTML=[
+        `<div class="insight-item"><div class="insight-dot" style="background:#888"></div><div class="insight-txt"><strong>How to read the gender gap:</strong> A positive gap (F−M) means female youth scored that component higher than males. A negative gap means males scored it higher. A gap below ±8 points is broadly balanced. Above ±15 points suggests a genuinely different experience between genders worth investigating.</div></div>`,
+        femaleHigher.length?`<div class="insight-item"><div class="insight-dot" style="background:#9D3E8A"></div><div class="insight-txt"><strong>Female youth rate ${femaleHigher.map(c=>c.lbl.toLowerCase()).join(" and ")} higher than males.</strong> ${femaleHigher[0]?`For ${femaleHigher[0].lbl}, the gap is ${femaleHigher[0].gap>0?"+":""}${femaleHigher[0].gap} points. ${femaleHigher[0].key==="meals"?"Female youth may have different dietary preferences or needs being met at current sites.":femaleHigher[0].key==="venue"?"Female youth may feel safer or more comfortable in the current venue setup.":femaleHigher[0].key==="transport"?"Female youth are more satisfied with transport — worth checking if this reflects actual parity or different starting expectations.":"Female youth find the content more immediately applicable to their situation."}`:""}  Understanding what females value differently allows the programme to amplify what's working for them.</div></div>`:"",
+        maleHigher.length?`<div class="insight-item"><div class="insight-dot" style="background:#4D889D"></div><div class="insight-txt"><strong>Male youth rate ${maleHigher.map(c=>c.lbl.toLowerCase()).join(" and ")} higher than females.</strong> ${maleHigher[0]?`For ${maleHigher[0].lbl}, the gap is ${maleHigher[0].gap} points. ${maleHigher[0].key==="transport"?"Female youth face greater transport challenges — distance, safety, or stipend inadequacy. A gender-disaggregated transport audit is the immediate action.":maleHigher[0].key==="meals"?"Female dietary needs or health considerations (e.g. youth with ulcers) may not be met by current menus.":maleHigher[0].key==="venue"?"Physical environment concerns may affect female youth differently — seating arrangements, privacy, or safety.":"Male youth are responding more strongly to the content as currently delivered. Review whether facilitation style or examples used are more relatable to male contexts."}`:""}  </div></div>`:"",
+        balanced.length===gData.length&&gData.length>0?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>NPS scores are broadly balanced across genders.</strong> A balanced experience means the programme is delivering equitably. Continue monitoring — gender parity in NPS scores is a quality indicator that is rarely achieved without deliberate effort.</div></div>`:"",
+        bigGap&&Math.abs(bigGap.gap||0)>15?`<div class="insight-item"><div class="insight-dot" style="background:var(--orange)"></div><div class="insight-txt"><strong>The ${bigGap.lbl} gap of ${bigGap.gap>0?"+":""}${bigGap.gap} points warrants investigation.</strong> A gap this size (${Math.abs(bigGap.gap||0)} points) is large enough to suggest structurally different experiences. This is not a perception difference — it reflects meaningfully different ratings of the same programme elements. Schedule a gender-focused FOA site visit to understand what is driving this.</div></div>`:"",
+      ].filter(Boolean).join("");
+    }
+  }
+
+  // ── 4. Site NPS interpretation ────────────────────────────────────────────
+  const sEl=document.getElementById("nps-site-insight");
+  const sBody=document.getElementById("nps-site-body");
+  if(sEl&&sBody&&nspAll.length){
+    sEl.style.display="";
+    const sites=nspAll;
+    const hasProgNPS=sites.some(s=>s.prog!==null);
+    const aboveThresh=sites.filter(s=>s.prog!==null&&s.prog>=50).length;
+    const negative=sites.filter(s=>s.prog!==null&&s.prog<0).length;
+    const nullProg=sites.filter(s=>s.prog===null).length;
+    const topTransport=sites.filter(s=>s.transport!==null).sort((a,b)=>(b.transport||0)-(a.transport||0));
+    const worstTransport=topTransport.length?topTransport[topTransport.length-1]:null;
+    sBody.innerHTML=[
+      `<div class="insight-item"><div class="insight-dot" style="background:#888"></div><div class="insight-txt"><strong>Reading this table:</strong> Each row is one training site. Columns show NPS for Programme (overall), Meals, Venue, and Transport. Colour coding: <span style="color:var(--green);font-weight:700">green = Excellent (+50+)</span> · <span style="color:var(--orange);font-weight:700">amber = Good or Needs Work (0 to +50)</span> · <span style="color:var(--red);font-weight:700">red = Critical (below 0)</span>. A dash (—) means that question wasn't captured for this site.</div></div>`,
+      nullProg>0?`<div class="insight-item"><div class="insight-dot" style="background:#AAB8C2"></div><div class="insight-txt"><strong>${nullProg} sites show — for Programme NPS.</strong> This means the "likely to recommend" question (Q1) response wasn't captured or matched for those sites. Check that the survey column name matches the Google Apps Script field mapping. The other NPS columns (Meals, Venue, Transport) are calculated from rating questions which are correctly mapped.</div></div>`:"",
+      hasProgNPS&&aboveThresh>0?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>${aboveThresh} site${aboveThresh!==1?"s":""} score above +50 Programme NPS</strong> — these are the programme's strongest-performing locations. Visit them to document what trainers, site leads, and catering teams are doing differently. Package that as a replication brief for underperforming sites.</div></div>`:"",
+      negative>0?`<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${negative} site${negative!==1?"s":""} have negative Programme NPS</strong> — more youth at these sites would discourage others from joining than recommend. Identify the specific detractor drivers at each site (use the Qualitative tab filtered by site) and schedule an FOA visit within 3 days.</div></div>`:"",
+      worstTransport&&worstTransport.transport!==null&&worstTransport.transport<0?`<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${tn(worstTransport.site,25)} has the lowest Transport NPS at ${fN(worstTransport.transport)}.</strong> A negative transport score means the site has more transport detractors than promoters. This is almost always fixable: late payment, incorrect amounts, or routes that don't match where youth actually live. A 15-minute phone call with the site lead can identify the cause.</div></div>`:"",
+      `<div class="insight-item"><div class="insight-dot" style="background:var(--teal)"></div><div class="insight-txt"><strong>Pattern to look for:</strong> Sites where one component is strong but another is weak often have a single fixable problem. A site with great Venue NPS (+80) but poor Transport NPS (−20) has a logistics issue, not a programme quality issue. Fix the logistics and the overall experience improves immediately. Use the filter above to isolate individual sites and read their qualitative responses.</div></div>`,
+    ].filter(Boolean).join("");
+  }
 }
 
 // ══ TRAINER (T1 only) ══
@@ -880,6 +1106,7 @@ function rSites(sv){
   document.getElementById("hm-total").textContent=hmAll.length;
   hmP=0;
   updateHeatmap();
+  renderSiteInsights(sv,sL);
 }
 function updateHeatmap(){
   const total=hmAll.length,start=hmP*10,end=Math.min(start+10,total);
@@ -906,6 +1133,150 @@ function updateHeatmap(){
       <td style="font-size:11px;color:#BCC8D0">${s.n}</td>
     </tr>`).join("")
   }</tbody>`;
+}
+
+// ══ SITE INSIGHTS ══
+function renderSiteInsights(sv, sL){
+  if(!sL||!sL.length) return;
+
+  const top5=sL.slice(0,5);
+  const bot5=[...sL].reverse().slice(0,5);
+  const weeks=[...new Set(sv.map(d=>d.week))].sort();
+  const currentWeek=weeks[weeks.length-1]||"this week";
+  const nextWeek=currentWeek==="WEEK1"?"Week 2":currentWeek==="WEEK2"?"Week 3":"next week";
+
+  // ── Helper: diagnose a site's weakest dimension ───────────────────────────
+  function diagnose(s){
+    const dims=[
+      {k:"mealsNPS",lbl:"meals",fix:`Brief the caterer before ${nextWeek}: add menu variety (cassava, fish, or matooke alongside beans and posho). Confirm breakfast is served by 8:30 AM.`},
+      {k:"venueNPS",lbl:"venue",fix:`Site lead to address physical environment before ${nextWeek}: check seating, hygiene, drinking water and noise levels. A 30-minute pre-session walkthrough fixes most issues.`},
+      {k:"transpNPS",lbl:"transport",fix:`Verify transport stipend amounts and payment timing before ${nextWeek}. Call the site lead today — confirm all youth receive payment on the same day at the correct amount.`},
+      {k:"nps",lbl:"overall programme NPS",fix:`Schedule an FOA observation visit for ${nextWeek}. Focus on trainer facilitation quality and youth participation levels. Debrief the trainer same day.`},
+    ];
+    const worst=dims.filter(d=>s[d.k]!==null).sort((a,b)=>(s[a.k]||0)-(s[b.k]||0))[0];
+    return worst||null;
+  }
+
+  // ── TOP 5 insight panel ────────────────────────────────────────────────────
+  const t5El=document.getElementById("top5-insight");
+  if(t5El&&top5.length){
+    const leader=top5[0];
+    const leaderDiag=diagnose(leader);
+    // Find the one weak spot even at the best site
+    const leaderWeak=[
+      {k:"mealsNPS",lbl:"Meals NPS"},{k:"venueNPS",lbl:"Venue NPS"},{k:"transpNPS",lbl:"Transport NPS"}
+    ].filter(d=>leader[d.k]!==null&&leader[d.k]<50)
+     .sort((a,b)=>(leader[a.k]||0)-(leader[b.k]||0))[0];
+
+    // Common strengths across top 5
+    const allHighMeals=top5.every(s=>s.mealsNPS!==null&&s.mealsNPS>=25);
+    const allHighTransport=top5.every(s=>s.transpNPS!==null&&s.transpNPS>=25);
+    const allHighVenue=top5.every(s=>s.venueNPS!==null&&s.venueNPS>=25);
+
+    t5El.innerHTML=`
+    <div style="background:var(--green-lt);border:1.5px solid rgba(0,129,72,.2);border-radius:10px;padding:13px 15px">
+      <div style="font-size:12px;font-weight:700;color:var(--green);margin-bottom:10px">✅ What's making these sites succeed — and how to use it next week</div>
+      ${[
+        `<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>${tn(leader.site,24)} leads the programme at NPS ${fN(leader.nps)} (${leader.n} youth).</strong> This site is setting the standard for ${currentWeek}. Before ${nextWeek}, ask the site lead and trainer what they did differently — facilitation warm-ups, arrival timing, group dynamics. Document it and share with other trainers as a one-page brief.</div></div>`,
+        allHighMeals?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>All Top 5 sites score positively on Meals NPS.</strong> Good food quality is a consistent feature of high-performing sites. For ${nextWeek}, share the catering standard from these sites with all site coordinators — specifically what menu variety and serving times they use.</div></div>`:"",
+        allHighTransport?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>Transport works at all Top 5 sites.</strong> On-time, correctly-paid transport is foundational — youth arrive ready to learn rather than anxious. Use these sites' logistics arrangements as the model for ${nextWeek} payment schedules across all sites.</div></div>`:"",
+        allHighVenue?`<div class="insight-item"><div class="insight-dot" style="background:var(--green)"></div><div class="insight-txt"><strong>Venue satisfaction is strong across all Top 5.</strong> Good physical environment is not accidental — site leads are managing it. Before ${nextWeek}, confirm venue setup requirements with all site leads using a simple checklist: seating, water, hygiene, noise management.</div></div>`:"",
+        leaderWeak?`<div class="insight-item"><div class="insight-dot" style="background:var(--orange)"></div><div class="insight-txt"><strong>Even the top site has a gap: ${leaderWeak.lbl} at ${fN(leader[leaderWeak.k])}.</strong> No site is perfect. Address this before ${nextWeek}: ${leaderDiag?leaderDiag.fix:"Review with the site lead what's driving this specific gap."}</div></div>`:"",
+      ].filter(Boolean).join("")}
+    </div>`;
+  }
+
+  // ── BOTTOM 5 insight panel ─────────────────────────────────────────────────
+  const b5El=document.getElementById("bot5-insight");
+  if(b5El&&bot5.length){
+    const worst=bot5[0]; // worst performer (index 0 of reversed = last in sL)
+    const worstDiag=diagnose(worst);
+
+    // Pattern analysis across bottom 5
+    const allLowTransport=bot5.filter(s=>s.transpNPS!==null&&s.transpNPS<0).length;
+    const allLowMeals=bot5.filter(s=>s.mealsNPS!==null&&s.mealsNPS<0).length;
+    const allLowVenue=bot5.filter(s=>s.venueNPS!==null&&s.venueNPS<0).length;
+    const bothOpsLow=bot5.filter(s=>(s.transpNPS||0)<0&&(s.mealsNPS||0)<0).length;
+
+    b5El.innerHTML=`
+    <div style="background:var(--red-lt);border:1.5px solid rgba(192,57,43,.2);border-radius:10px;padding:13px 15px">
+      <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:10px">🎯 Specific actions before ${nextWeek} — for each of these 5 sites</div>
+      ${[
+        `<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${tn(worst.site,24)} is the lowest-scoring site this week.</strong> ${worstDiag?`The primary driver is ${worstDiag.lbl}. Action: ${worstDiag.fix}`:`Schedule an FOA visit before ${nextWeek} — observe a full session and debrief the trainer on the same day.`}</div></div>`,
+        allLowTransport>=2?`<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${allLowTransport} of the bottom 5 sites have negative Transport NPS.</strong> This is a systemic pattern, not a one-off. Before ${nextWeek}: (1) Call each site lead and confirm exact transport amounts youth are receiving. (2) Map actual return-trip fares at each site. (3) If stipends are short, escalate to the programme coordinator today — transport issues compound weekly and youth who are frustrated about fare shortfalls disengage progressively.</div></div>`:"",
+        allLowMeals>=2?`<div class="insight-item"><div class="insight-dot" style="background:var(--orange)"></div><div class="insight-txt"><strong>${allLowMeals} bottom-5 sites have negative Meals NPS.</strong> Caterers at these specific sites are not meeting youth expectations. Before ${nextWeek}: send each caterer a revised menu with at least one alternative protein option (fish, groundnut stew, or meat) and confirm breakfast timing. This is low-cost and immediate.</div></div>`:"",
+        bothOpsLow>=2?`<div class="insight-item"><div class="insight-dot" style="background:var(--red)"></div><div class="insight-txt"><strong>${bothOpsLow} sites have both transport and meals in negative NPS.</strong> When two operational components fail simultaneously, youth dissatisfaction compounds — a difficult journey followed by poor food creates a negative emotional state before training begins. These sites need a combined logistics review, not separate fixes. One FOA visit with both operations and facilitation on the checklist is more efficient than two separate visits.</div></div>`:"",
+        allLowVenue>=2?`<div class="insight-item"><div class="insight-dot" style="background:var(--orange)"></div><div class="insight-txt"><strong>${allLowVenue} sites have venue concerns.</strong> Physical environment issues — noise, seating, hygiene — can be fixed overnight at no cost. Before ${nextWeek}: site leads at these locations to confirm: adequate seating for all youth, drinking water available, functioning latrines, and a designated quiet training space separate from other school activities.</div></div>`:"",
+        `<div class="insight-item"><div class="insight-dot" style="background:var(--teal)"></div><div class="insight-txt"><strong>Priority sequencing for ${nextWeek}:</strong> Start with the site scoring lowest in the most dimensions. Transport fixes take one phone call. Meals fixes take one brief. Venue fixes need a site lead conversation. Trainer quality fixes need an FOA visit. Sequence in that order — highest impact per hour of effort.</div></div>`,
+      ].filter(Boolean).join("")}
+    </div>`;
+  }
+
+  // ── WEEK ACTION PLAN ───────────────────────────────────────────────────────
+  const wpEl=document.getElementById("site-week-plan");
+  const wpBody=document.getElementById("site-week-body");
+  if(wpEl&&wpBody){
+    wpEl.style.display="";
+    const totalSites=sL.length;
+    const sitesAbove50=sL.filter(s=>s.nps!==null&&s.nps>=50).length;
+    const sitesNeg=sL.filter(s=>s.nps!==null&&s.nps<0).length;
+    const sitesNoNPS=sL.filter(s=>s.nps===null).length;
+    const avgMeals=nps(sv,"meals"),avgVenue=nps(sv,"venue"),avgTransport=nps(sv,"transport");
+    const transportNeg=sL.filter(s=>s.transpNPS!==null&&s.transpNPS<0).length;
+    const mealsNeg=sL.filter(s=>s.mealsNPS!==null&&s.mealsNPS<0).length;
+    // Generate ordered action plan
+    const actions=[];
+    if(sitesNeg>0){
+      actions.push({
+        priority:"URGENT — Before next session",
+        c:"var(--red)",bg:"var(--red-lt)",
+        icon:"🔴",
+        title:`FOA visits to ${sitesNeg} site${sitesNeg>1?"s":""} with negative NPS`,
+        body:`${bot5.filter(s=>s.nps!==null&&s.nps<0).map(s=>tn(s.site,20)).join(", ")} — schedule observation visits before ${nextWeek}. Observe a full session, interview 3–4 youth directly, debrief trainer same day with 2–3 specific coaching points. These sites risk losing youth to dropout if not addressed this week.`
+      });
+    }
+    if(transportNeg>0){
+      actions.push({
+        priority:"URGENT — Today",
+        c:"var(--red)",bg:"var(--red-lt)",
+        icon:"🚌",
+        title:`Transport audit — ${transportNeg} site${transportNeg>1?"s":""} with negative Transport NPS`,
+        body:`Call site leads at: ${sL.filter(s=>s.transpNPS!==null&&s.transpNPS<0).slice(0,5).map(s=>tn(s.site,18)).join(", ")}. Verify: (1) exact amount youth receive vs actual return fare, (2) payment timing — same day, before or after? (3) Any sites where youth are still waiting from ${currentWeek}? Fix before ${nextWeek} or satisfaction will compound downward.`
+      });
+    }
+    if(mealsNeg>0){
+      actions.push({
+        priority:"THIS WEEK",
+        c:"var(--orange)",bg:"var(--orange-lt)",
+        icon:"🍽️",
+        title:`Catering brief — ${mealsNeg} site${mealsNeg>1?"s":""} with negative Meals NPS`,
+        body:`Sites with poor meal scores: ${sL.filter(s=>s.mealsNPS!==null&&s.mealsNPS<0).slice(0,5).map(s=>tn(s.site,18)).join(", ")}. Send each caterer a revised menu brief specifying: one alternative protein per day, breakfast served by 08:30, adequate portion sizes. Note any youth who flagged medical concerns (ulcers) in Q12/Q14 — beans should not be the only protein option at those sites.`
+      });
+    }
+    actions.push({
+      priority:"THIS WEEK",
+      c:"var(--green)",bg:"var(--green-lt)",
+      icon:"📋",
+      title:`Replicate Top 5 practices across all sites`,
+      body:`Document what ${top5.slice(0,3).map(s=>tn(s.site,16)).join(", ")} are doing differently — facilitation approach, session timing, site logistics. Package as a 1-page "What Good Looks Like" brief and share with all site leads before ${nextWeek}. High-performing sites are the cheapest training resource available.`
+    });
+    actions.push({
+      priority:"BEFORE NEXT SURVEY",
+      c:"var(--teal)",bg:"var(--teal-lt)",
+      icon:"📊",
+      title:`Set targets for ${nextWeek} — track week-on-week improvement`,
+      body:`After this week's actions: expect Transport NPS at treated sites to improve by +15–25 points, Meals NPS at briefed caterers to improve by +10–20 points. When next week's survey comes in, immediately compare the same sites — this is how you measure whether the interventions worked. Sites that don't improve after a targeted fix need an in-person visit, not a second phone call.`
+    });
+    wpBody.innerHTML=actions.map((a,i)=>`
+      <div class="action-row" style="${i===actions.length-1?"border-bottom:none":""}">
+        <div style="width:30px;height:30px;border-radius:50%;background:${a.bg};border:2px solid ${a.c};display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">${a.icon}</div>
+        <div style="flex:1">
+          <span style="font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:${a.c};background:${a.bg};border:1px solid ${a.c}44;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:5px">${a.priority}</span>
+          <div class="at">${a.title}</div>
+          <div class="ab">${a.body}</div>
+        </div>
+      </div>`).join("");
+  }
 }
 
 // ══ VOICES ══
